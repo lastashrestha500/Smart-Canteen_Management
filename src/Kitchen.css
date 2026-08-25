@@ -1,0 +1,702 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fffaf7;
+  color: #302b29;
+}
+
+.kitchen {
+  min-height: 100vh;
+  background: #fffaf7;
+}
+
+/* ================= SIDEBAR ================= */
+
+.kitchen-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 245px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #eaded8;
+  padding: 24px 16px;
+  z-index: 20;
+}
+
+.kitchen-logo {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding: 5px 10px 24px;
+  border-bottom: 1px solid #eee4df;
+}
+
+.kitchen-logo img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff0eb;
+  padding: 6px;
+}
+
+.kitchen-logo h2 {
+  margin: 0;
+  color: #812b2b;
+  font-size: 17px;
+  letter-spacing: 3px;
+}
+
+.kitchen-logo small {
+  display: block;
+  margin-top: 4px;
+  color: #120702;
+  font-size: 9px;
+  letter-spacing: 0.10px;
+}
+
+/* ================= SIDEBAR MENU ================= */
+
+.sidebar-menu {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar-menu button {
+  width: 100%;
+  height: 48px;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 15px;
+  color: #706966;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.sidebar-menu button svg {
+  width: 17px;
+  font-size: 16px;
+}
+
+.sidebar-menu button:hover {
+  background: #fff2ee;
+  color: #812b2b;
+  transform: translateX(2px);
+}
+
+.sidebar-menu button.side-active {
+  background: #8d3030;
+  color: white;
+  box-shadow: 0 6px 15px rgba(141, 48, 48, 0.18);
+}
+
+.sidebar-menu button.side-active:hover {
+  background: #7c2727;
+  color: white;
+}
+
+/* ================= POT WATERMARK ================= */
+
+.pot-watermark {
+  position: absolute;
+  width: 135px;
+  height: 135px;
+  object-fit: contain;
+  left: 52px;
+  bottom: 105px;
+  opacity: 0.4;
+  pointer-events: none;
+  border-radius: 50%;
+  overflow: hidden;
+  content: "";
+
+}
+
+/* ================= CHEF CARD ================= */
+
+.chef-card {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 20px;
+
+  padding: 13px;
+  border-radius: 14px;
+
+  background: #fff5f1;
+  border: 1px solid #f0dcd5;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: #812b2b;
+}
+
+.chef-card > svg {
+  font-size: 17px;
+}
+
+.chef-card strong {
+  display: block;
+  font-size: 12px;
+  color: #733030;
+}
+
+.chef-card span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #9b8e89;
+}
+
+/* ================= MAIN ================= */
+
+.kitchen-main {
+  margin-left: 245px;
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+/* ================= HEADER ================= */
+
+.kitchen-header {
+  height: 88px;
+  background: white;
+  border-bottom: 1px solid #eaded8;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 38px;
+}
+
+.kitchen-header h1 {
+  margin: 0;
+  color: #312c2a;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.kitchen-header p {
+  margin: 6px 0 0;
+  color: #968c87;
+  font-size: 13px;
+}
+
+.chef-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: #fff5f1;
+  border: 1px solid #f0dcd5;
+  padding: 7px 10px 7px 15px;
+  border-radius: 30px;
+}
+
+.chef-profile span {
+  color: #812b2b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chef-profile img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #e8c9c0;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary {
+  padding: 28px 38px 5px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.summary-card {
+  background: white;
+  border: 1px solid #eaded8;
+  border-radius: 16px;
+
+  padding: 19px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  box-shadow: 0 3px 12px rgba(80, 45, 35, 0.04);
+  transition: 0.2s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(80, 45, 35, 0.08);
+}
+
+.summary-card > svg {
+  width: 43px;
+  height: 43px;
+  padding: 12px;
+
+  border-radius: 12px;
+
+  background: #fff0eb;
+  color: #8d3030;
+}
+
+.summary-card h3 {
+  margin: 0;
+  font-size: 23px;
+  color: #302b29;
+}
+
+.summary-card p {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #958b87;
+}
+
+/* ================= PANEL ================= */
+
+.panel {
+  margin: 22px 38px 0;
+
+  background: white;
+  border: 1px solid #eaded8;
+  border-radius: 17px;
+
+  padding: 22px;
+
+  box-shadow: 0 3px 14px rgba(80, 45, 35, 0.035);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+.panel-title h2 {
+  margin: 0;
+  font-size: 19px;
+  color: #332e2c;
+}
+
+.panel-title button {
+  border: none;
+  background: #fff1ed;
+  color: #812b2b;
+
+  border-radius: 9px;
+  padding: 9px 13px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.panel-title button:hover {
+  background: #812b2b;
+  color: white;
+}
+
+.panel-title button svg {
+  margin-left: 5px;
+  font-size: 10px;
+}
+
+.panel-title > span {
+  background: #fff1ed;
+  color: #812b2b;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ================= ORDER TABLE ================= */
+
+.order-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-head,
+.table-row {
+  min-width: 850px;
+
+  display: grid;
+  grid-template-columns:
+    90px
+    1.2fr
+    1.6fr
+    100px
+    130px
+    150px;
+
+  align-items: center;
+  gap: 10px;
+}
+
+.table-head {
+  padding: 12px 14px;
+
+  background: #fff7f4;
+  border-radius: 10px;
+
+  color: #9a8e89;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.table-row {
+  min-height: 65px;
+  padding: 12px 14px;
+
+  border-bottom: 1px solid #f0e7e2;
+
+  color: #4c4542;
+  font-size: 12px;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row:hover {
+  background: #fffaf8;
+}
+
+.table-row > span:first-child {
+  color: #812b2b;
+  font-weight: 700;
+}
+
+.table-row > span:nth-child(2) {
+  font-weight: 600;
+}
+
+/* ================= STATUS ================= */
+
+.status {
+  display: inline-block;
+
+  padding: 6px 10px;
+
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status.pending {
+  background: #fff3dc;
+  color: #a46b08;
+}
+
+.status.preparing {
+  background: #fff0e4;
+  color: #b85b21;
+}
+
+.status.ready {
+  background: #eaf6ed;
+  color: #28703b;
+}
+
+.status.completed {
+  background: #eeeeef;
+  color: #686868;
+}
+
+/* ================= ACTION BUTTON ================= */
+
+.action-btn {
+  border: none;
+
+  background: #8d3030;
+  color: white;
+
+  padding: 8px 11px;
+  border-radius: 8px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #722525;
+  transform: translateY(-1px);
+}
+
+.completed {
+  color: #328044;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ================= BEST SELLING ================= */
+
+.selling-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.selling-item {
+  min-height: 63px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  border-bottom: 1px solid #f1e8e3;
+}
+
+.selling-item:last-child {
+  border-bottom: none;
+}
+
+.rank {
+  width: 31px;
+  height: 31px;
+
+  border-radius: 9px;
+
+  background: #fff0eb;
+  color: #812b2b;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.selling-item div {
+  flex: 1;
+}
+
+.selling-item strong {
+  display: block;
+  font-size: 13px;
+  color: #383230;
+}
+
+.selling-item small {
+  display: block;
+  margin-top: 4px;
+  color: #9b918d;
+  font-size: 10px;
+}
+
+.selling-item b {
+  color: #812b2b;
+  font-size: 11px;
+}
+
+/* ================= MENU ================= */
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-row {
+  min-height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 5px;
+
+  border-bottom: 1px solid #eee6e1;
+}
+
+.menu-row:last-child {
+  border-bottom: none;
+}
+
+.menu-row strong {
+  display: block;
+  font-size: 14px;
+  color: #37312f;
+}
+
+.menu-row span {
+  display: inline-block;
+  margin-top: 6px;
+
+  color: #812b2b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.menu-row b {
+  color: #918782;
+  font-size: 11px;
+}
+
+/* ================= ADD BUTTON ================= */
+
+.add-btn {
+  background: #8d3030 !important;
+  color: white !important;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.add-btn:hover {
+  background: #722525 !important;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+
+  .kitchen-sidebar {
+    width: 75px;
+    padding: 20px 9px;
+  }
+
+  .kitchen-main {
+    margin-left: 75px;
+  }
+
+  .kitchen-logo {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .kitchen-logo img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .kitchen-logo div {
+    display: none;
+  }
+
+  .sidebar-menu button {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar-menu button {
+    font-size: 0;
+  }
+
+  .sidebar-menu button svg {
+    font-size: 17px;
+  }
+
+  .chef-card {
+    left: 8px;
+    right: 8px;
+    justify-content: center;
+  }
+
+  .chef-card div {
+    display: none;
+  }
+
+  .pot-watermark {
+    width: 60px;
+    height: 60px;
+    left: 8px;
+    bottom: 100px;
+  }
+
+  .kitchen-header {
+    padding: 0 20px;
+  }
+
+  .kitchen-header h1 {
+    font-size: 20px;
+  }
+
+  .kitchen-header p {
+    font-size: 11px;
+  }
+
+  .summary {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .panel {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .chef-profile span {
+    display: none;
+  }
+
+  .chef-profile {
+    padding: 5px;
+  }
+
+  .kitchen-header {
+    height: 75px;
+  }
+
+  .kitchen-header h1 {
+    font-size: 17px;
+  }
+
+  .kitchen-header p {
+    display: none;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+}

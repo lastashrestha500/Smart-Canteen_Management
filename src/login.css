@@ -11,8 +11,8 @@ html, body, #root {
 }
 .page {
   min-height: 100vh;
-  width: 100%;
-  background-color: #e3ebe4;
+  width: 100vw;
+  background-color: #fffaf7;
   font-family: sans-serif;
   display: flex;
   justify-content: center;

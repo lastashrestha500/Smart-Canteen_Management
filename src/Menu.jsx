@@ -1,6 +1,6 @@
+
 import React, { useState } from "react";
 import "./Menu.css";
-import Cart from "./Cart";
 
 const menuItems = [
   // BREAKFAST
@@ -134,41 +134,31 @@ const menuItems = [
     price: 180,
     image: "/chicken-burger.jpg",
   },
+  {
+    id: 19,
+    name: "chatpate",
+    category: "Snacks",
+    price: 50,
+    image: "/chatpate.jpg"
+  }
 ];
 
 function Menu() {
   const [category, setCategory] = useState("Breakfast");
+  const [search, setSearch] = useState("");
   const [cart, setCart] = useState([]);
   const [showCart, setShowCart] = useState(false);
   const [showCartPage, setShowCartPage] = useState(false);
-
+  const [showOrders, setShowOrders] = useState(false);
+  // FILTER FOOD
   const filteredItems = menuItems.filter(
-    (item) => item.category === category
+    (item) =>
+      item.category === category &&
+      item.name.toLowerCase().includes(search.toLowerCase())
   );
 
   // ADD ITEM TO CART
   const addToCart = (item) => {
-    const increaseQuantity = (id) => {
-      setCart((prevCart) =>
-        prevCart.map((item) =>
-          item.id === id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        )
-      );
-    };
-
-    const decreaseQuantity = (id) => {
-      setCart((prevCart) =>
-        prevCart
-          .map((item) =>
-            item.id === id
-              ? { ...item, quantity: item.quantity - 1 }
-              : item
-          )
-          .filter((item) => item.quantity > 0)
-      );
-    };
     setCart((prevCart) => {
       const existingItem = prevCart.find(
         (cartItem) => cartItem.id === item.id
@@ -195,57 +185,145 @@ function Menu() {
     });
   };
 
+  // INCREASE QUANTITY
+  const increaseQuantity = (id) => {
+    setCart((prevCart) =>
+      prevCart.map((item) =>
+        item.id === id
+          ? {
+            ...item,
+            quantity: item.quantity + 1,
+          }
+          : item
+      )
+    );
+  };
 
-  // TOTAL CART QUANTITY
+  // DECREASE QUANTITY
+  const decreaseQuantity = (id) => {
+    setCart((prevCart) =>
+      prevCart
+        .map((item) =>
+          item.id === id
+            ? {
+              ...item,
+              quantity: item.quantity - 1,
+            }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
+  };
+
+  // CART COUNT
   const cartCount = cart.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  // CART TOTAL
+  const cartTotal = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
+
+  // OPEN CART
+  const openCart = () => {
+    setShowCart(true);
+    setShowCartPage(false);
+  };
+
+  // GO TO ORDER SUMMARY
+  const openOrderPage = () => {
+    setShowCart(false);
+    setShowCartPage(true);
+  };
+
+  // BACK TO CART
+  const backToCart = () => {
+    setShowCartPage(false);
+    setShowCart(true);
+  };
+
+  // CLOSE ORDER PAGE
+  const closeOrderPage = () => {
+    setShowCartPage(false);
+  };
+
+  // PLACE ORDER
+  const placeOrder = () => {
+    alert("Order placed successfully!");
+
+    setCart([]);
+    setShowCartPage(false);
+  };
+
   return (
     <div className="menu-app">
 
-      {/* TOP HEADER */}
+      {/* ================================
+          HEADER
+      ================================= */}
+
       <header className="top-header">
 
         <div className="brand">
-          <div className="brand-icon">🍴</div>
+
+          <div className="brand-icon">
+            🍴
+          </div>
 
           <div>
             <h2>Canteen</h2>
             <p>Good Food, Good Mood</p>
           </div>
+
         </div>
 
         <div className="header-actions">
 
+          {/* SEARCH */}
+
           <div className="search-box">
+
             <input
               type="text"
               placeholder="Search for food..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
             />
+
             <span>⌕</span>
+
           </div>
+
+          {/* CART */}
 
           <button
             className="cart-button"
-            onClick={() => setShowCart(true)}
+            onClick={openCart}
           >
             🛒 Cart
 
             <span className="cart-badge">
               {cartCount}
             </span>
+
           </button>
 
-          <div className="profile-icon">●</div>
+          <div className="profile-icon">
+            ●
+          </div>
 
         </div>
 
       </header>
 
 
-      {/* DESKTOP SIDEBAR */}
+      {/* ================================
+          DESKTOP SIDEBAR
+      ================================= */}
+
       <aside className="sidebar">
 
         <div className="side-item">
@@ -258,7 +336,14 @@ function Menu() {
           Menu
         </div>
 
-        <div className="side-item">
+        <div
+          className={showOrders ? "side-item active" : "side-item"}
+          onClick={() => {
+            setShowOrders(true);
+            setShowCart(false);
+            setShowCartPage(false);
+          }}
+        >
           <span>▣</span>
           Orders
         </div>
@@ -276,10 +361,14 @@ function Menu() {
       </aside>
 
 
-      {/* MAIN CONTENT */}
+      {/* ================================
+          MAIN CONTENT
+      ================================= */}
+
       <main className="menu-content">
 
         {/* CATEGORY BUTTONS */}
+
         <div className="category-buttons">
 
           <button
@@ -288,7 +377,10 @@ function Menu() {
                 ? "category active"
                 : "category"
             }
-            onClick={() => setCategory("Breakfast")}
+            onClick={() => {
+              setCategory("Breakfast");
+              setSearch("");
+            }}
           >
             ☀ Breakfast
           </button>
@@ -299,7 +391,10 @@ function Menu() {
                 ? "category active"
                 : "category"
             }
-            onClick={() => setCategory("Lunch")}
+            onClick={() => {
+              setCategory("Lunch");
+              setSearch("");
+            }}
           >
             ♨ Lunch
           </button>
@@ -310,7 +405,10 @@ function Menu() {
                 ? "category active"
                 : "category"
             }
-            onClick={() => setCategory("Snacks")}
+            onClick={() => {
+              setCategory("Snacks");
+              setSearch("");
+            }}
           >
             ♨ Snacks
           </button>
@@ -319,73 +417,100 @@ function Menu() {
 
 
         {/* CATEGORY TITLE */}
+
         <div className="category-title">
+
           <h2>{category}</h2>
+
           <div></div>
+
         </div>
 
 
-        {/* FOOD CARDS */}
+        {/* FOOD GRID */}
+
         <div className="food-grid">
 
-          {filteredItems.map((item) => (
+          {filteredItems.length > 0 ? (
 
-            <div
-              className="food-card"
-              key={item.id}
-            >
+            filteredItems.map((item) => (
 
-              <div className="food-image-wrapper">
+              <div
+                className="food-card"
+                key={item.id}
+              >
 
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="food-image"
-                />
+                <div className="food-image-wrapper">
 
-              </div>
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="food-image"
+                  />
 
-
-              <div className="food-info">
-
-                <h3>{item.name}</h3>
+                </div>
 
 
-                <p className="stock">
-                  <span></span>
-                  Available
-                </p>
+                <div className="food-info">
+
+                  <h3>
+                    {item.name}
+                  </h3>
+
+                  <p className="stock">
+
+                    <span></span>
+
+                    Available
+
+                  </p>
 
 
-                <div className="food-bottom">
+                  <div className="food-bottom">
 
-                  <strong>
-                    Rs. {item.price}
-                  </strong>
+                    <strong>
+                      Rs. {item.price}
+                    </strong>
 
+                    <button
+                      className="add-cart"
+                      onClick={() => addToCart(item)}
+                    >
+                      🛒 Add to cart
+                    </button>
 
-                  <button
-                    className="add-cart"
-                    onClick={() => addToCart(item)}
-                  >
-                    🛒 Add to cart
-                  </button>
+                  </div>
 
                 </div>
 
               </div>
 
-            </div>
+            ))
 
-          ))}
+          ) : (
+
+            <p className="no-food">
+              No food found.
+            </p>
+
+          )}
 
         </div>
 
+
+        {/* ================================
+            CART PANEL
+        ================================= */}
+
         {showCart && (
+
           <div className="cart-panel">
 
             <div className="cart-header">
-              <h2>Your Cart</h2>
+
+              <h2>
+                Your Cart
+              </h2>
 
               <button
                 className="close-cart"
@@ -393,48 +518,207 @@ function Menu() {
               >
                 ✕
               </button>
+
             </div>
 
+
             {cart.length === 0 ? (
+
               <p className="empty-cart">
                 Your cart is empty.
               </p>
+
             ) : (
-              <div className="cart-items">
 
-                {cart.map((item) => (
-                  <div className="cart-item" key={item.id}>
+              <>
 
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                    />
+                <div className="cart-items">
 
-                    <div className="cart-item-info">
-                      <h3>{item.name}</h3>
-                      <p>Rs. {item.price}</p>
+                  {cart.map((item) => (
 
-                      <div className="quantity">
-                        <button>-</button>
+                    <div
+                      className="cart-item"
+                      key={item.id}
+                    >
 
-                        <span>{item.quantity}</span>
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                      />
 
-                        <button>+</button>
+                      <div className="cart-item-info">
+
+                        <h3>
+                          {item.name}
+                        </h3>
+
+                        <p>
+                          Rs. {item.price}
+                        </p>
+
+
+                        <div className="quantity">
+
+                          <button
+                            onClick={() =>
+                              decreaseQuantity(item.id)
+                            }
+                          >
+                            -
+                          </button>
+
+                          <span>
+                            {item.quantity}
+                          </span>
+
+                          <button
+                            onClick={() =>
+                              increaseQuantity(item.id)
+                            }
+                          >
+                            +
+                          </button>
+
+                        </div>
+
                       </div>
+
                     </div>
 
-                  </div>
-                ))}
+                  ))}
 
-              </div>
+                </div>
+
+
+                <div className="cart-summary">
+
+                  <h3>
+                    Total Amount: Rs. {cartTotal}
+                  </h3>
+
+                  <button
+                    className="order-now"
+                    onClick={openOrderPage}
+                  >
+                    Order Now
+                  </button>
+
+                </div>
+
+              </>
+
             )}
 
           </div>
+
         )}
-        {/* CANTEEN INFORMATION */}
+
+
+        {/* ================================
+            ORDER SUMMARY PAGE
+        ================================= */}
+
+        {showCartPage && (
+
+          <div className="order-page">
+
+            <div className="order-page-header">
+
+              {/* BACK BUTTON */}
+
+              <button
+                className="back-button"
+                onClick={backToCart}
+              >
+                ← Back
+              </button>
+
+              <h2>
+                Order Summary
+              </h2>
+
+              {/* CLOSE BUTTON */}
+
+              <button
+                className="close-cart"
+                onClick={closeOrderPage}
+              >
+                ✕
+              </button>
+
+            </div>
+
+
+            {/* ORDER ITEMS */}
+
+            <div className="order-items">
+
+              {cart.map((item) => (
+
+                <div
+                  className="order-item"
+                  key={item.id}
+                >
+
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                  />
+
+                  <div>
+
+                    <h3>
+                      {item.name}
+                    </h3>
+
+                    <p>
+                      Quantity: {item.quantity}
+                    </p>
+
+                    <p>
+                      Rs. {item.price * item.quantity}
+                    </p>
+
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
+
+
+            {/* ORDER TOTAL */}
+
+            <div className="order-total">
+
+              <h3>
+                Total Amount: Rs. {cartTotal}
+              </h3>
+
+              <button
+                className="place-order"
+                onClick={placeOrder}
+              >
+                Place Order
+              </button>
+
+            </div>
+
+          </div>
+
+        )}
+
+
+        {/* ================================
+            CANTEEN INFORMATION
+        ================================= */}
+
         <div className="canteen-info">
 
-          <h3>🍴 Student Canteen</h3>
+          <h3>
+            🍴 Student Canteen
+          </h3>
 
           <p>
             Fresh meals • Affordable prices • Easy ordering
@@ -445,27 +729,42 @@ function Menu() {
       </main>
 
 
-      {/* MOBILE BOTTOM NAVIGATION */}
+      {/* ================================
+          MOBILE BOTTOM NAVIGATION
+      ================================= */}
+
       <nav className="mobile-nav">
 
         <div className="mobile-nav-item active">
+
           <span>⌂</span>
+
           Home
+
         </div>
 
         <div className="mobile-nav-item">
+
           <span>▣</span>
+
           Orders
+
         </div>
 
         <div className="mobile-nav-item">
+
           <span>♡</span>
+
           Favorites
+
         </div>
 
         <div className="mobile-nav-item">
+
           <span>♙</span>
+
           Profile
+
         </div>
 
       </nav>
@@ -475,3 +774,4 @@ function Menu() {
 }
 
 export default Menu;
+
